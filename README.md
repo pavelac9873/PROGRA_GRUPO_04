@@ -1,6 +1,5 @@
-================================================================================
+
 REPARTO DE TRABAJO Y ORGANIZACIÓN DEL PROYECTO (GRUPO 04)
-================================================================================
 
 Persona 1:
 - Pregunta y código: 1. Calidad-precio y horas jugadas (¿Qué juegos ofrecen mayor relación calidad-precio frente a las horas jugadas?).
