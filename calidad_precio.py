@@ -42,8 +42,9 @@ print("Reseñas duplicadas eliminadas:",n_antes-len(resenas))
 
 
 #PASO 3: Horas típicas de cada juego (groupby)
-#Agrupamos las reseñas por juego y de la columna horas_jugadas
-#Calculamos la mediana, la media y cuántas reseñas tiene cada juego
+#Usamos la mediana y no la media porque hay valores extremos
+#(p. ej. una reseña de OneShot con 68093 horas: media 692 h y mediana 7h).
+#la media se calcula solo para poder enseñar esa diferencia
 horas_por_juego = resenas.groupby("juego")["horas_jugadas"].agg(["median", "mean", "count"])
 
 horas_por_juego = horas_por_juego.rename(columns={"median":"horas_mediana",
@@ -58,6 +59,7 @@ print(horas_por_juego.sort_values("horas_mediana", ascending=False).round(1).to_
 columnas = ["juego", "titulo", "Tipo_Estudio", "precio_normal_eur",
             "precio_actual_eur", "descuento_pct", "pct_positivo_globales"]
 
+#EN 'fichas' el juego es una columna (left_on); en 'horas_por_juego', tras el groupby, es el índice (right_index = True)
 datos = pd.merge(fichas[columnas], horas_por_juego,
                  left_on="juego", right_index=True)
 
@@ -65,7 +67,7 @@ datos = pd.merge(fichas[columnas], horas_por_juego,
 #PASO 5: Columnas nuevas: euros por hora de juego
 
 #Precio normal: lo que cuesta habitualmente.
-#Precio actual: el del día de la extracción (incluye las ofertas de ese día
+#Precio actual: el del día de la extracción (incluye las ofertas de ese día).
 datos["eur_hora_normal"] = datos["precio_normal_eur"] / datos["horas_mediana"]
 datos["eur_hora_actual"] = datos["precio_actual_eur"] / datos["horas_mediana"]
 
@@ -102,10 +104,10 @@ comparacion = datos.groupby("Tipo_Estudio")[["precio_normal_eur", "horas_mediana
                                              "pct_positivo_globales"]].median()
 
 print("\n--- AAA vs Indie(medianas)---")
+print(comparacion.round(3).to_string())
 # Cuántas veces más caros y más jugados son los AAA (para el título del gráfico 3)
 veces_precio = comparacion.loc["AAA", "precio_normal_eur"] / comparacion.loc["Indie", "precio_normal_eur"]
 veces_horas = comparacion.loc["AAA", "horas_mediana"] / comparacion.loc["Indie", "horas_mediana"]
-print(comparacion.round(3).to_string())
 
 
 #GRÁFICOS
