@@ -60,8 +60,8 @@ print(resumen_f.sort_values("pct_positivo_mediana", ascending=False)
       .iloc[:5][["n_juegos", "resenas_mediana", "pct_positivo_mediana"]].round(1))
 # 5. GRÁFICOS
 # Gráfico 1: Barras horizontales 
-orden = top10.iloc[::-1]
-plt.figure(figsize=(10, 6))
+orden = resumen_f.sort_values("resenas_mediana")
+plt.figure(figsize=(10, 7))
 plt.barh(orden.index, orden["resenas_mediana"] / 1000, color="tab:blue")
 
 for i in range(len(orden)):
@@ -70,8 +70,8 @@ for i in range(len(orden)):
     n = orden["n_juegos"].iloc[i]
     plt.text(valor_x + 3, i, f"{pct:.1f}% (n={n})", va="center", fontsize=8)
 
-plt.xlabel("Reseñas globales (en miles)")
-plt.title("Top 10 etiquetas con mayor volumen de reseñas y % positivo ")
+plt.xlabel("Mediana de reseñas globales (en miles)")
+plt.title(f"Volumen de reseñas y % positivo por etiqueta (≥ {MIN_JUEGOS} juegos)")
 plt.margins(x=0.2)
 plt.tight_layout()
 plt.savefig(OUT / "3_etiquetas_barras.png", dpi=150)
@@ -87,7 +87,9 @@ plt.scatter(top10["resenas_mediana"] / 1000,
 for i in range(len(top10)):
     x = top10["resenas_mediana"].iloc[i] / 1000
     y = top10["pct_positivo_mediana"].iloc[i]
-    plt.text(x + 4, y + 0.05, top10.index[i], fontsize=8)
+    dy = 0.08 if i % 2 == 0 else -0.14
+    alineacion = "right" if top10.index[i] == "Character Customization" else "left"
+    plt.text(x, y + dy, top10.index[i], fontsize=8, ha=alineacion)
 plt.xlabel("Mayor nº de reseñas globales(en miles)")
 plt.ylabel("Mayor % positivo global")
 plt.title("Mayor volumen de reseñas y % positivo")
