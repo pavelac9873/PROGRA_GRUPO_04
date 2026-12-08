@@ -85,18 +85,20 @@ print(tramos)
 plt.figure(figsize=(7, 5))
 plt.boxplot([negativas["horas_jugadas"], positivas["horas_jugadas"]],
             tick_labels=["Negativa", "Positiva"], showfliers=False)
-plt.ylabel("Horas jugadas")
-plt.title("Horas jugadas al escribir la reseña")
-plt.savefig(OUT / "boxplot_horas.png", dpi=150)
+# CORRECCIÓN: Cambio de título y eje Y para no confundir con las horas exactas al escribir
+plt.ylabel("Horas totales jugadas")
+plt.title("Horas totales jugadas por los autores de las reseñas")
+plt.savefig(OUT / "p4_boxplot_horas.png", dpi=150)  # Añadido prefijo p4_
 plt.close()
 
 tramos.plot(kind="bar", figsize=(8, 5))
 plt.ylabel("% de reseñas del grupo")
-plt.xlabel("Horas jugadas")
-plt.title("¿En qué momento se escribe la reseña?")
+# CORRECCIÓN: Cambio de título y eje X
+plt.xlabel("Horas totales jugadas")
+plt.title("Distribución de reseñas según horas totales jugadas")
 plt.xticks(rotation=0)
 plt.tight_layout()
-plt.savefig(OUT / "tramos_horas.png", dpi=150)
+plt.savefig(OUT / "p4_tramos_horas.png", dpi=150) # Añadido prefijo p4_
 plt.close()
 
 
@@ -134,7 +136,7 @@ for nombre, grupo in [("Negativa", negativas), ("Positiva", positivas)]:
              color="tab:red" if nombre == "Negativa" else "tab:green")
     plt.title(f"Palabras más frecuentes - reseñas {nombre.lower()}s")
     plt.tight_layout()
-    plt.savefig(OUT / f"top_palabras_{nombre.lower()}.png", dpi=150)
+    plt.savefig(OUT / f"p4_top_palabras_{nombre.lower()}.png", dpi=150) # Añadido prefijo p4_
     plt.close()
 
 # Quejas propias: están en el top de las negativas pero no en el de las positivas
