@@ -11,7 +11,7 @@ Persona 2:
 - Responsabilidad extra: Maquetación y unificación de las diapositivas en el informe PDF final, grabación del vídeo de respaldo de la ejecución del código y ensamblaje del paquete de entrega (practica_2_grupo_04.zip).
 
 Persona 3:
-- Pregunta y código: 3. Impacto de etiquetas (¿Qué etiquetas de etiquetas_juegos concentran mayor volumen medio de reseñas globales y mejor porcentaje positivo?).
+- Pregunta y código: 3. Impacto de etiquetas (¿Qué etiquetas de 'etiquetas_juegos' concentran mayor volumen típico (mediana) de reseñas globales y mejor porcentaje positivo (mediana)?).
 - Técnicas Pandas aplicadas: Unión (merge) entre etiquetas_juegos y fichas_juegos, y agrupación groupby('etiqueta').agg(...) filtrando etiquetas con un umbral mínimo de aparición para evitar sesgos.
 - Responsabilidad extra: Redacción de las diapositivas finales de conclusiones globales del estudio y resumen de las decisiones metodológicas tomadas en el tratamiento de datos (como la extracción exclusiva desde Steam oficial y el descarte del mínimo histórico).
 
