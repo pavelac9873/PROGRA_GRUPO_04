@@ -10,7 +10,7 @@ practica_2_grupo_04/
 |-- README.txt            Este fichero
 |-- informe_grupo_04.pdf  Informe de la práctica completa (presentación)
 |
-|-- steam_scraper.py      Parte 1: versión final del scraper. REspecto a
+|-- steam_scraper.py      Parte 1: versión final del scraper. Respecto a
 |                         la primera entrega, añade la columna
 |                         Tipo_Estudio y mejora la lectura de precios.
 |-- calidad_precio.py     Parte 2, pregunta 1: calidad-precio
@@ -68,8 +68,8 @@ analysis.py  (PREGUNTA 4)
   minúsculas, expresiones regulares, eliminación de stopwords y conteo
   de palabras y bigramas.
   Entrada: datos/steam_datos.xlsx
-  Salida:  graficos/boxplot_horas.png, tramos_horas.png,
-           top_palabras_negativa.png y top_palabras_positiva.png
+  Salida:  graficos/p4_boxplot_horas.png, p4_tramos_horas.png,
+           p4_top_palabras_negativa.png y p4_top_palabras_positiva.png
 
 
 3. DEPENDENCIAS
