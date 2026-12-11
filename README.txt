@@ -53,12 +53,13 @@ reputacion.py  (PREGUNTA 2)
   Salida:  graficos/4_reputacion.png
 
 etiquetas.py  (PREGUNTA 3)
-  Une etiquetas y fichas (merge), agrupa por etiqueta (groupby) con la
-  mediana de reseñas y de % positivo, se queda con las etiquetas que
-  aparecen en al menos 5 juegos (query) y construye un ranking (rank).
-  Entrada: datos/steam_datos.xlsx (pestañas fichas_juegos y
-           etiquetas_juegos)
-  Salida:  graficos/3_etiquetas_barras.png y 3_etiquetas_dispersion.png
+  Comprueba valores nulos (dropna), une etiquetas y fichas (merge), agrupa por
+  etiqueta (groupby) calculando la mediana de reseñas globales y de % positivo,
+  filtra las que aparecen en al menos 5 juegos (query) y construye un ranking
+  ordenado por puntuación y volumen (rank, sort_values).
+  Entrada: datos/steam_datos.xlsx (pestañas fichas_juegos y etiquetas_juegos)
+  Salida:  tablas resumen por consola (Top 10 global, Top 5 volumen y Top 5 % positivo)
+           y gráficos 3_etiquetas_barras.png y 3_etiquetas_dispersion.png
 
 analysis.py  (PREGUNTA 4)
   Junta las reseñas, elimina nulos, duplicados y valores atípicos de
