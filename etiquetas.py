@@ -71,6 +71,7 @@ ax2 = plt.subplot(1, 2, 2)
 orden["pct_positivo_mediana"].plot(kind="bar", ax=ax2, color="green", title="% de reseñas positivas")
 plt.xlabel("Etiqueta (nº de juegos)")
 plt.ylabel("Mediana del % positivo global")
+plt.ylim(90, 100)  # zoom
 plt.suptitle(f"Etiquetas con {MIN_JUEGOS} juegos o más")
 plt.savefig(OUT / "3_etiquetas_barras.png", dpi=150, bbox_inches="tight")
 
