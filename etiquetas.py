@@ -1,15 +1,16 @@
 """
-PRÁCTICA 2
-Pregunta: ¿Qué etiquetas de 'etiquetas_juegos' concentran mayor volumen
-típico (mediana) de reseñas globales y mejor porcentaje positivo (mediana)?
+PRÁCTICA 2 
+¿Qué etiquetas de 'etiquetas_juegos' concentran mayor volumen típico (mediana)
+de reseñas globales y mejor porcentaje positivo (mediana)?
 
-Entrada: datos/steam_datos.xlsx (generado por el scraper de la parte 1)
-Salida: tablas por consola y 2 gráficos PNG en la carpeta graficos/
+Entrada: datos/steam_datos.xlsx (pestañas fichas_juegos y etiquetas_juegos)
+Salida:  tablas por consola (Top 10 ranking, Top 5 volumen, Top 5 valoración)
+         y 2 gráficos PNG en graficos/ (3_etiquetas_barras.png y 3_etiquetas_dispersion.png)
 
 Técnicas usadas:
     - Data loading: read_excel con sheet_name
     - Wrangling: dropna, merge, groupby + median/count, query, rank, sort_values
-    - Gráficos: figure, subplot, suptitle, gca, df.plot (bar, scatter) con ax, label, color
+    - Gráficos: figure, subplot, df.plot (bar, scatter) con ax
 """
 from pathlib import Path
 import pandas as pd
